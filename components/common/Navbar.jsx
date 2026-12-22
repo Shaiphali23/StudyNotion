@@ -24,20 +24,27 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
 
-  const fetchSubLinks = async () => {
-    try {
-      const result = await apiConnector("GET", CATEGORIES_API);
-      const categoryNames = result.data.categories.map((category) => ({
-        title: category.name,
-        path: `/catalog/${category.name.toLowerCase().replace(/\s+/g, "-")}`,
-      }));
-      setSubLinks(categoryNames);
-    } catch (error) {
-      console.error("Error fetching categories list:", error);
-    }
-  };
   useEffect(() => {
+    const fetchSubLinks = async () => {
+      try {
+        const result = await apiConnector("GET", CATEGORIES_API);
+        const categoryNames = result.data.categories.map((category) => ({
+          title: category.name,
+          path: `/catalog/${category.name.toLowerCase().replace(/\s+/g, "-")}`,
+        }));
+        setSubLinks(categoryNames);
+      } catch (error) {
+        console.error("Error fetching categories list:", error);
+      }
+    };
     fetchSubLinks();
+    const handleCategoriesUpdated = () => {
+      fetchSubLinks();
+    };
+    window.addEventListener("categories:updated", handleCategoriesUpdated);
+    return () => {
+      window.removeEventListener("categories:updated", handleCategoriesUpdated);
+    };
   }, []);
 
   const pathname = usePathname();
@@ -66,7 +73,7 @@ const Navbar = () => {
         {/* Mobile menu button */}
         <div className="lg:hidden flex justify-center items-center space-x-4">
           {/* Cart Icon */}
-          {user && user?.accountType !== "Instructor" && (
+          {user?.accountType === "Student" && (
             <Link href={"/dashboard/cart"}>
               <div className="relative inline-flex justify-center items-center">
                 <MdOutlineShoppingCart className="text-2xl text-richblack-50" />
@@ -199,7 +206,7 @@ const Navbar = () => {
           ) : (
             <>
               {/* Cart Icon */}
-              {user && user?.accountType !== "Instructor" && (
+              {user?.accountType === "Student" && (
                 <Link href={"/dashboard/cart"}>
                   <div className="relative inline-flex justify-center items-center">
                     <MdOutlineShoppingCart className="text-2xl text-richblack-50" />

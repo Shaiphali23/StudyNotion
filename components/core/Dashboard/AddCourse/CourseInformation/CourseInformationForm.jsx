@@ -246,7 +246,7 @@ const CourseInformationForm = () => {
               </option>
             ))}
         </select>
-        {errors.courseCategories && (
+        {errors.courseCategory && (
           <span className="text-[#ef4444] text-sm mt-1">
             Course Category is required
           </span>

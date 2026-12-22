@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Types } from "mongoose";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 import OTP from "@/models/OTP";
@@ -26,6 +27,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { success: false, message: "All fields are required" },
         { status: 403 }
+      );
+    }
+
+    if (!["Student", "Instructor", "Admin"].includes(accountType)) {
+      return NextResponse.json(
+        { success: false, message: "Invalid account type" },
+        { status: 400 }
       );
     }
 
@@ -68,7 +76,7 @@ export async function POST(req: NextRequest) {
       email,
       password: hashedPassword,
       accountType,
-      additionalDetails: profileDetails._id as any,
+      additionalDetails: profileDetails._id as Types.ObjectId,
       image: `https://api.dicebear.com/6.x/initials/svg?seed=${firstName}%20${lastName}`,
     });
 

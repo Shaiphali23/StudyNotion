@@ -7,6 +7,7 @@ export const endpoints = {
   LOGIN_API: `${BASE_URL}/auth/login`,
   RESETPASSWORD_TOKEN_API: `${BASE_URL}/auth/reset-password-token`,
   RESETPASSWORD_API: `${BASE_URL}/auth/reset-password`,
+  LOGOUT_API: `${BASE_URL}/auth/logout`,
 };
 
 // PROFILE ENDPOINTS
@@ -61,6 +62,11 @@ export const categories = {
 // CATALOG PAGE DATA
 export const catalogData = {
   CATALOG_PAGE_DATA_API: `${BASE_URL}/course/category/details`,
+};
+
+// ADMIN ENDPOINTS
+export const adminEndpoints = {
+  ADMIN_STATS_API: `${BASE_URL}/admin/stats`,
 };
 
 // STUDENTS ENDPOINTS

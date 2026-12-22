@@ -1,15 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode, Ref } from "react";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import SidebarComponent from "@/components/core/Dashboard/Sidebar";
+import Navbar from "@/components/common/Navbar";
 import { VscArrowLeft } from "react-icons/vsc";
 import { VscArrowRight } from "react-icons/vsc";
 
-// Sidebar is an untyped JS component; treat as any so isOpen/ref pass through.
-const Sidebar: any = SidebarComponent;
+type SidebarProps = { isOpen: boolean; ref?: Ref<HTMLDivElement> };
+type DashboardState = {
+  auth: { loading: boolean; token: string | null };
+  profile: { loading: boolean };
+};
+
+// Sidebar is an untyped JS component; cast so isOpen/ref are type-safe.
+const Sidebar = SidebarComponent as unknown as ComponentType<SidebarProps>;
 
 export default function DashboardLayout({
   children,
@@ -17,13 +24,13 @@ export default function DashboardLayout({
   children: ReactNode;
 }) {
   const { loading: authLoading, token } = useSelector(
-    (state: any) => state.auth
+    (state: DashboardState) => state.auth
   );
   const { loading: profileLoading } = useSelector(
-    (state: any) => state.profile
+    (state: DashboardState) => state.profile
   );
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const sidebarRef = useRef<any>(null);
+  const sidebarRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   const toggleSidebar = () => {
@@ -59,22 +66,25 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="relative flex min-h-screen">
-      <Sidebar isOpen={isSidebarOpen} ref={sidebarRef} />
-      {/* Toggle button for mobile view */}
-      <button
-        className="absolute top-4 left-4 z-50 text-white lg:hidden"
-        onClick={toggleSidebar}
-      >
-        {isSidebarOpen ? (
-          <VscArrowLeft size={24} />
-        ) : (
-          <VscArrowRight size={24} />
-        )}
-      </button>
+    <div className="relative flex flex-col min-h-screen">
+      <Navbar />
+      <div className="relative flex flex-1">
+        <Sidebar isOpen={isSidebarOpen} ref={sidebarRef} />
+        {/* Toggle button for mobile view */}
+        <button
+          className="absolute top-4 left-4 z-50 text-white lg:hidden"
+          onClick={toggleSidebar}
+        >
+          {isSidebarOpen ? (
+            <VscArrowLeft size={24} />
+          ) : (
+            <VscArrowRight size={24} />
+          )}
+        </button>
 
-      <div className="flex-grow flex flex-col items-center py-10 min-h-screen">
-        <div className="w-11/12">{children}</div>
+        <div className="flex-grow flex flex-col items-center py-10">
+          <div className="w-11/12">{children}</div>
+        </div>
       </div>
     </div>
   );

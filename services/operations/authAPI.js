@@ -11,6 +11,7 @@ const {
   LOGIN_API,
   RESETPASSWORD_TOKEN_API,
   RESETPASSWORD_API,
+  LOGOUT_API,
 } = endpoints;
 
 export function sendOtp(email, navigate) {
@@ -87,6 +88,7 @@ export function login(email, password, navigate) {
       });
 
       if (response.data.success) {
+        toast.dismiss(toastId);
         toast.success(response.data.message);
 
         dispatch(setToken(response.data.token));
@@ -111,7 +113,14 @@ export function login(email, password, navigate) {
             password,
           });
         } catch {}
-        navigate("/dashboard/my-profile");
+        const accountType = response.data.user?.accountType;
+        const dashboardPath =
+          accountType === "Admin"
+            ? "/dashboard/admin"
+            : accountType === "Instructor"
+              ? "/dashboard/instructor"
+              : "/dashboard/enrolled-courses";
+        navigate(dashboardPath);
       } else {
         toast.error(response.data.message || "Login failed. Please try again.");
       }
@@ -177,6 +186,9 @@ export function resetPassword(password, confirmPassword, token, navigate) {
 
 export function logout(navigate) {
   return async (dispatch) => {
+    try {
+      await apiConnector("POST", LOGOUT_API, {});
+    } catch {}
     dispatch(setToken(null));
     dispatch(setUser(null));
     dispatch(resetCart());

@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
     if (!categoryDetails) {
       return NextResponse.json(
         { success: false, message: "Invalid category" },
-        { status: 401 }
+        { status: 400 }
       );
     }
 
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
       process.env.FOLDER_NAME || "StudyNotion"
     );
 
-    let status: string = statusRaw || "Draft";
+    const status: string = statusRaw || "Draft";
 
     const tag = parseArrayField(
       typeof tagRaw === "string" ? tagRaw : (tagRaw as unknown)

@@ -52,6 +52,11 @@ const SignUpForm = () => {
       tabName: "Instructor",
       type: ACCOUNT_TYPE.INSTRUCTOR,
     },
+    {
+      id: 3,
+      tabName: "Admin",
+      type: ACCOUNT_TYPE.ADMIN,
+    },
   ];
   const handleOnSubmit = (e) => {
     e.preventDefault();

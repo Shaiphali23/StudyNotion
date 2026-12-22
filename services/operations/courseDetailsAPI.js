@@ -1,7 +1,7 @@
 import { toast } from "react-hot-toast";
 import { apiConnector } from "../apiConnector";
 import { courseEndpoints } from "../apis";
-import { categories } from "../apis";
+import { categories, adminEndpoints } from "../apis";
 
 const {
   COURSE_DETAILS_API,
@@ -48,6 +48,120 @@ export const fetchCourseCategories = async () => {
   }
 
   return result;
+};
+
+// create a new course category (Admin only)
+export const createCategory = async (data, token) => {
+  let result = null;
+  const toastId = toast.loading("Loading...");
+  try {
+    const response = await apiConnector("POST", categories.CATEGORIES_API, data, {
+      Authorization: `Bearer ${token}`,
+    });
+    if (response?.data?.success) {
+      toast.success(response.data.message);
+      result = response?.data?.category;
+    } else {
+      throw new Error(response?.data?.message || "Failed to create category");
+    }
+  } catch (error) {
+    console.log("CREATE_CATEGORY_API ERROR............", error);
+    toast.error(
+      error?.response?.data?.message ||
+        error?.message ||
+        "An error occurred while creating the category."
+    );
+  } finally {
+    toast.dismiss(toastId);
+  }
+  return result;
+};
+
+// fetch admin dashboard stats and categories (Admin only)
+export const getAdminStats = async (token) => {
+  let result = null;
+  try {
+    const response = await apiConnector(
+      "GET",
+      adminEndpoints.ADMIN_STATS_API,
+      null,
+      {
+        Authorization: `Bearer ${token}`,
+      }
+    );
+    if (response?.data?.success) {
+      result = response.data;
+    } else {
+      throw new Error(response?.data?.message || "Failed to fetch admin stats");
+    }
+  } catch (error) {
+    console.log("ADMIN_STATS_API ERROR............", error);
+    toast.error(
+      error?.response?.data?.message ||
+        error?.message ||
+        "An error occurred while fetching admin stats."
+    );
+  }
+  return result;
+};
+
+// update a course category (Admin only)
+export const updateCategory = async (data, token) => {
+  let result = null;
+  const toastId = toast.loading("Loading...");
+  try {
+    const response = await apiConnector("PUT", categories.CATEGORIES_API, data, {
+      Authorization: `Bearer ${token}`,
+    });
+    if (response?.data?.success) {
+      toast.success(response.data.message);
+      result = response?.data?.category;
+    } else {
+      throw new Error(response?.data?.message || "Failed to update category");
+    }
+  } catch (error) {
+    console.log("UPDATE_CATEGORY_API ERROR............", error);
+    toast.error(
+      error?.response?.data?.message ||
+        error?.message ||
+        "An error occurred while updating the category."
+    );
+  } finally {
+    toast.dismiss(toastId);
+  }
+  return result;
+};
+
+// delete a course category (Admin only)
+export const deleteCategory = async (data, token) => {
+  let success = false;
+  const toastId = toast.loading("Loading...");
+  try {
+    const response = await apiConnector(
+      "DELETE",
+      categories.CATEGORIES_API,
+      data,
+      {
+        Authorization: `Bearer ${token}`,
+      }
+    );
+    if (response?.data?.success) {
+      toast.success(response.data.message);
+      success = true;
+    } else {
+      throw new Error(response?.data?.message || "Failed to delete category");
+    }
+  } catch (error) {
+    console.log("DELETE_CATEGORY_API ERROR............", error);
+    toast.error(
+      error?.response?.data?.message ||
+        error?.message ||
+        "An error occurred while deleting the category."
+    );
+  } finally {
+    toast.dismiss(toastId);
+  }
+  return success;
 };
 
 // add/create the course details

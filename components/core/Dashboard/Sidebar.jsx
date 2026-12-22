@@ -26,9 +26,9 @@ const Sidebar = forwardRef(function Sidebar({ isOpen }, ref) {
     <div>
       <div
         ref={ref}
-        className={`fixed top-0 left-0 h-full bg-richblack-800 border-r border-richblack-800 py-10 transition-transform transform ${
+        className={`fixed top-14 left-0 h-[calc(100vh-3.5rem)] bg-richblack-800 border-r border-richblack-800 py-10 transition-transform transform ${
           isOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:relative lg:translate-x-0 lg:flex lg:flex-col lg:min-w-[222px] lg:min-h-screen`}
+        } lg:relative lg:top-0 lg:h-auto lg:translate-x-0 lg:flex lg:flex-col lg:min-w-[222px] lg:min-h-[calc(100vh-3.5rem)]`}
         style={{ zIndex: 1000 }}
       >
         {/* Sidebar Links */}

@@ -11,6 +11,7 @@ import RatingStars from "@/components/common/RatingStars";
 import CourseDetailsCard from "@/components/core/Course/CourseDetailsCard";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
+import NotFoundContent from "@/components/common/NotFoundContent";
 import { formatDate } from "@/services/formatDate";
 
 export default function CourseDetailsPage({
@@ -116,24 +117,14 @@ export default function CourseDetailsPage({
       </>
     );
   }
-  if (fetchError || !courseData?.courseDetails) {
+  if (fetchError || !courseData?.courseDetails || !courseData.success) {
     return (
       <>
         <Navbar />
-        <div className="flex min-h-[60vh] justify-center items-center text-3xl text-white">
-          {fetchError || "Error 404 not found"}
-        </div>
-        <Footer />
-      </>
-    );
-  }
-  if (!courseData.success) {
-    return (
-      <>
-        <Navbar />
-        <div className="flex justify-center items-center text-3xl text-white">
-          Error 404 not found
-        </div>
+        <NotFoundContent
+          title="Course Not Found"
+          description="We couldn't find the course you're looking for. It may have been removed or the link is invalid."
+        />
         <Footer />
       </>
     );

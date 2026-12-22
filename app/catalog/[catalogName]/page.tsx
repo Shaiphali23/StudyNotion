@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import { use, useEffect, useState } from "react";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
+import NotFoundContent from "@/components/common/NotFoundContent";
 import { apiConnector } from "@/services/apiConnector";
 import { categories } from "@/services/apis";
 import { getCatalogPageData } from "@/services/operations/PageAndComponentData";
@@ -68,12 +69,19 @@ export default function CatalogPage({
   }
 
   if (error) {
+    const isCategoryNotFound = error === "Category not found.";
     return (
       <>
         <Navbar />
-        <div className="flex min-h-[60vh] items-center justify-center">
-          <p className="text-richblack-100">{error}</p>
-        </div>
+        <NotFoundContent
+          code={isCategoryNotFound ? "404" : "Error"}
+          title={isCategoryNotFound ? "Category Not Found" : "Couldn't Load Catalog"}
+          description={
+            isCategoryNotFound
+              ? "The category you're looking for doesn't exist or may have been removed."
+              : error
+          }
+        />
         <Footer />
       </>
     );

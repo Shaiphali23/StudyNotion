@@ -13,7 +13,7 @@ export interface JWTPayload {
 }
 
 export function signToken(payload: Omit<JWTPayload, "iat" | "exp">): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "2h" });
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: "3d" });
 }
 
 export function verifyToken(token: string): JWTPayload {
@@ -21,17 +21,19 @@ export function verifyToken(token: string): JWTPayload {
 }
 
 export function getAuthUser(request: NextRequest): JWTPayload | null {
-  try {
-    const cookieToken = request.cookies.get("token")?.value;
-    const authHeader = request.headers.get("Authorization");
-    const headerToken = authHeader?.replace("Bearer ", "");
-    const token = cookieToken || headerToken;
+  const cookieToken = request.cookies.get("token")?.value;
+  const authHeader = request.headers.get("Authorization");
+  const headerToken = authHeader?.replace(/^Bearer\s+/i, "");
 
-    if (!token) return null;
-    return verifyToken(token);
-  } catch {
-    return null;
+  const candidates = [headerToken, cookieToken].filter(Boolean) as string[];
+  for (const token of candidates) {
+    try {
+      return verifyToken(token);
+    } catch {
+      // try the next token source
+    }
   }
+  return null;
 }
 
 export function requireAuth(request: NextRequest): { user: JWTPayload } | { error: NextResponse } {

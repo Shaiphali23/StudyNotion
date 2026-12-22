@@ -38,7 +38,9 @@ const Footer = () => {
                       key={i}
                       className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200"
                     >
-                      <Link href={elem.split(" ").join("-").toLocaleLowerCase()}>
+                      <Link
+                        href={elem.split(" ").join("-").toLocaleLowerCase()}
+                      >
                         {elem}
                       </Link>
                     </div>
@@ -62,8 +64,13 @@ const Footer = () => {
               <div className="flex flex-col gap-2 mt-2">
                 {Resources.map((elem, i) => {
                   return (
-                    <div key={i} className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200">
-                      <Link href={elem.split(" ").join("-").toLocaleLowerCase()}>
+                    <div
+                      key={i}
+                      className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200"
+                    >
+                      <Link
+                        href={elem.split(" ").join("-").toLocaleLowerCase()}
+                      >
                         {elem}
                       </Link>
                     </div>
@@ -93,7 +100,9 @@ const Footer = () => {
                       key={i}
                       className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200"
                     >
-                      <Link href={elem.split(" ").join("-").toLocaleLowerCase()}>
+                      <Link
+                        href={elem.split(" ").join("-").toLocaleLowerCase()}
+                      >
                         {elem}
                       </Link>
                     </div>
@@ -112,7 +121,9 @@ const Footer = () => {
                       key={i}
                       className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200"
                     >
-                      <Link href={elem.split(" ").join("-").toLocaleLowerCase()}>
+                      <Link
+                        href={elem.split(" ").join("-").toLocaleLowerCase()}
+                      >
                         {elem}
                       </Link>
                     </div>
@@ -169,7 +180,7 @@ const Footer = () => {
             })}
           </div>
           <div className="text-center">
-            Made with ❤️ © 2023 StudyNotion
+            Made with ❤️ © {new Date().getFullYear()} StudyNotion
           </div>
         </div>
       </div>
