@@ -178,8 +178,15 @@ export const addCourseDetails = async (data, token) => {
       result = response?.data.course;
     }
   } catch (error) {
-    console.log("CREATE COURSE API ERROR............", error);
-    toast.error(error?.response?.data.message);
+    console.log(
+      "CREATE COURSE API ERROR............",
+      error?.response?.data || error
+    );
+    toast.error(
+      error?.response?.data?.message ||
+        error?.message ||
+        "Failed to create course"
+    );
   } finally {
     toast.dismiss(toastId);
   }
@@ -200,8 +207,15 @@ export const editCourseDetails = async (data, token) => {
       result = response?.data?.data;
     }
   } catch (error) {
-    console.log("EDIT COURSE API ERROR............", error);
-    toast.error(error.response.data.message);
+    console.log(
+      "EDIT COURSE API ERROR............",
+      error?.response?.data || error
+    );
+    toast.error(
+      error?.response?.data?.message ||
+        error?.message ||
+        "Failed to update course"
+    );
   } finally {
     toast.dismiss(toastId);
   }
