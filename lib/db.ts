@@ -1,7 +1,20 @@
 import mongoose from "mongoose";
 
+// Register every model up front so `populate()` never fails with
+// MissingSchemaError ("Schema hasn't been registered for model ...")
+// on serverless cold starts, regardless of which route runs first.
+import "@/models/User";
+import "@/models/Profile";
+import "@/models/Course";
+import "@/models/Category";
+import "@/models/Section";
+import "@/models/SubSection";
+import "@/models/RatingAndReview";
+import "@/models/CourseProgress";
+import "@/models/OTP";
+import "@/models/Contact";
+
 declare global {
-  // eslint-disable-next-line no-var
   var mongoose: { conn: mongoose.Connection | null; promise: Promise<mongoose.Connection> | null };
 }
 

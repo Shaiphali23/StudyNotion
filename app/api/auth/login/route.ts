@@ -39,8 +39,8 @@ export async function POST(req: NextRequest) {
     });
 
     // Remove password from user object
-    const userObj = user.toObject();
-    userObj.password = undefined as any;
+    const userObj = user.toObject() as unknown as Record<string, unknown>;
+    delete userObj.password;
 
     const response = NextResponse.json(
       { success: true, token, user: userObj, message: "User logged in successfully" },
